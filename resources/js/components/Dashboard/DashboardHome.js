@@ -1,18 +1,19 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Bar } from "react-chartjs-2";
+import { Bar, Pie } from "react-chartjs-2";
 import { useNavigate } from "react-router-dom";
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
   BarElement,
+  ArcElement,
   Title,
   Tooltip,
   Legend,
 } from "chart.js";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+  ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
 const DashboardHome = () => {
   const [summary, setSummary] = useState(null);
@@ -92,27 +93,36 @@ const DashboardHome = () => {
           <div className="card h-100 shadow-sm">
             <div className="card-body">
               <h5 className="card-title">Faculty by Department</h5>
-              {/* placeholder pie - using Bar data for now if not provided */}
-              <Bar
-                data={{
-                  labels: summary.faculty_by_department_items.map(i => i.name),
-                  datasets: [
-                    { label: 'Faculty', data: summary.faculty_by_department_items.map(i => i.count), backgroundColor: ['#1cc88a','#36b9cc','#f6c23e','#4e73df','#858796'] }
-                  ]
-                }}
-                options={{
-                  responsive: true,
-                  plugins: { legend: { display: false } },
-                  onClick: (evt, elements) => {
-                    if (!elements.length) return;
-                    const idx = elements[0].index;
-                    const item = summary.faculty_by_department_items[idx];
-                    if (item) {
-                      navigate(`/faculty?department_id=${item.id}`);
+              <div style={{height: 320}}>
+                <Pie
+                  data={{
+                    labels: summary.faculty_by_department_items.map(i => i.name),
+                    datasets: [
+                      {
+                        data: summary.faculty_by_department_items.map(i => i.count),
+                        backgroundColor: ['#ff5a1f', '#00a79d', '#0b6670', '#ffc107', '#0b3b4a'],
+                        hoverOffset: 6,
+                      },
+                    ],
+                  }}
+                  options={{
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                      legend: { position: 'right', labels: { boxWidth: 12 } },
+                      tooltip: { enabled: true },
+                    },
+                    onClick: (evt, elements) => {
+                      if (!elements.length) return;
+                      const idx = elements[0].index;
+                      const item = summary.faculty_by_department_items[idx];
+                      if (item) {
+                        navigate(`/faculty?department_id=${item.id}`);
+                      }
                     }
-                  }
-                }}
-              />
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>

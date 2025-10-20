@@ -1,31 +1,33 @@
-// Sidebar styles — refreshed and polished to match the screenshot
+// Sidebar styles — polished using theme variables
 .app-sidebar {
-  width: 260px;
+  width: $sidebar-width;
   min-width: 220px;
-  background: #232628; // match screenshot darker charcoal
-  color: #ffffff;
+  background: $sidebar-bg;
+  color: $sidebar-text;
   display: flex;
   flex-direction: column;
-  padding: 40px 22px 40px 22px; // top/right/bottom/left
+  padding: $spacer-4 $spacer-3;
   box-sizing: border-box;
-  gap: 14px;
+  gap: $spacer-3;
+  border-right: 1px solid rgba(255,255,255,0.03);
+  font-family: $font-family-sans;
 }
 
 .app-sidebar .brand {
-  font-size: 34px;
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 28px; /* larger gap under brand */
-  color: #ffffff;
-  letter-spacing: 0.8px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: $spacer-3;
+  color: $sidebar-text;
 }
 
 .app-sidebar .brand .logo-sub {
   display:block;
   font-size:12px;
   font-weight:400;
-  opacity:0.7;
+  opacity:0.65;
   margin-top:4px;
+  color: rgba(255,255,255,0.75);
 }
 
 .app-sidebar .nav-list {
@@ -35,23 +37,23 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px; /* more vertical breathing to match screenshot */
+  gap: 10px;
   flex: 0 0 auto;
 }
 
 .app-sidebar .nav-list li { width:100%; }
 
 .app-sidebar .nav-link {
-  color: rgba(255,255,255,0.95);
+  color: rgba(255,255,255,0.92);
   text-decoration: none;
-  padding: 6px 0 6px 8px; /* top/right/bottom/left — left padding aligns text near edge */
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 12px; /* space between icon and label */
-  font-size: 18px; /* larger like screenshot */
+  gap: 12px;
+  font-size: 15px;
   line-height: 1.2;
-  letter-spacing: 0.1px;
-  transition: color .12s ease, background .12s ease, padding .12s ease;
+  border-radius: $border-radius;
+  transition: color .12s ease, background .12s ease, padding .12s ease, transform .06s ease;
 }
 
 /* circular bullet on the left */
@@ -60,12 +62,16 @@
 
 .app-sidebar .nav-link:hover{
   color: #fff;
+  background: rgba(255,255,255,0.03);
+  transform: translateY(-1px);
 }
 
 /* active state: pill + subtle left accent */
 .app-sidebar .nav-link.active{
+  background: darken($sidebar-bg, 6%);
   color: #fff;
-  font-weight:600;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.18);
 }
 
 /* left accent bar */
@@ -73,9 +79,9 @@
 .app-sidebar .nav-item { position: relative }
 .app-sidebar .nav-item .nav-link.active::before{
   content:'';
-  display:inline-block;
+  position:absolute; left:10px; top:50%; transform:translateY(-50%);
   width:8px; height:8px; border-radius:50%;
-  background:#fff; margin-right:10px; vertical-align:middle;
+  background:$primary; 
 }
 
 /* icon to the left of link text */
@@ -83,8 +89,8 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:28px;
-  height:28px;
+  width:34px;
+  height:34px;
   color: rgba(255,255,255,0.95);
 }
 .app-sidebar .nav-icon svg{ width:20px; height:20px; display:block }
@@ -96,30 +102,27 @@
 .app-sidebar .profile-row{
   margin-top: auto; /* keep profile/logout near bottom like screenshot */
   display:flex;
-  flex-direction:column;
+  flex-direction:row;
   gap:12px;
   align-items:center;
   padding-top:16px;
 }
-.app-sidebar .profile-row .avatar{ display:none } /* image not shown in screenshot */
-.app-sidebar .profile-row .name{ font-size:14px; color: rgba(255,255,255,0.9); }
+.app-sidebar .profile-row .avatar{ width:44px; height:44px; border-radius:50%; }
+.app-sidebar .profile-row .name{ font-size:14px; color: rgba(255,255,255,0.95); font-weight:600 }
 
-.app-sidebar .logout-wrap{ width:100%; display:flex; justify-content:center; padding-top:10px }
+.app-sidebar .logout-wrap{ width:100%; display:flex; justify-content:flex-start; padding-top:10px }
 .app-sidebar .logout-btn{
-  width:86%;
-  max-width:260px;
-  padding:12px 18px;
-  border-radius:12px;
-  text-align:center;
-  font-size:16px;
-  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  text-align:left;
+  font-size:14px;
+  color:#e53935;
   background:transparent;
-  border:1.6px solid rgba(255,255,255,0.9); /* strong white outline like screenshot */
+  border:0;
 }
-.app-sidebar .logout-btn:hover{ background: rgba(255,255,255,0.02) }
 
 /* space at the bottom so logout sits above the edge */
-.app-sidebar{ padding-bottom:60px }
+.app-sidebar{ padding-bottom:$spacer-5 }
 
 /* responsive tweaks */
 @media (max-width:900px){

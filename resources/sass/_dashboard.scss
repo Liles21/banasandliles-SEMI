@@ -1,13 +1,13 @@
 .dashboard-home {
-  .top-cards { margin-bottom: 1.25rem; }
+  .top-cards { margin-bottom: $spacer-4; }
 
-  .stat-card { border-radius: 10px; padding: 1rem; background: #fff; }
-  .stat-label { color: $muted; margin: 0; }
-  .stat-value { font-size: 1.6rem; margin: 0.15rem 0 0; }
+  .stat-card { border-radius: $border-radius; padding: $spacer-3; background: $card-bg; box-shadow: 0 6px 20px rgba(15,15,15,0.04); }
+  .stat-label { color: $muted; margin: 0; font-size: .95rem; font-weight:600 }
+  .stat-value { font-size: 2.4rem; margin: 0.15rem 0 0; font-weight:800; color: #111 }
 
   .charts {
-    .card { border-radius: 10px; }
-    .card-title { font-weight: 600; margin-bottom: 1rem; }
+    .card { border-radius: $border-radius; background: $card-bg; box-shadow: 0 6px 20px rgba(15,15,15,0.04); }
+    .card-title { font-weight: 700; margin-bottom: 1rem; color: #222 }
   }
 
   @media (max-width: 768px) {
@@ -23,20 +23,19 @@
 }
 
 .dashboard-card {
-  padding: $spacer-4;
+  padding: $spacer-3;
   background: $card-bg;
   color: #222;
   border-radius: $border-radius;
-  min-height: 110px;
+  min-height: 120px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-shadow: 0 6px 20px rgba(15,15,15,0.04);
 }
 
-.dashboard-card .label { font-size: .9rem; opacity: .9 }
-.dashboard-card .value { font-size: 2rem; font-weight: 600 }
-.dashboard-card .label { font-size: .85rem; color: $muted; margin-bottom: .5rem }
-.dashboard-card .value { font-size: 2.2rem; font-weight: 700; color: #111 }
+.dashboard-card .label { font-size: .95rem; color: $muted; margin-bottom: .35rem }
+.dashboard-card .value { font-size: 2.6rem; font-weight: 800 }
 
 .dashboard-grid {
   margin-top: $spacer-4;
@@ -45,5 +44,5 @@
   gap: $spacer-3;
 }
 
-.chart-card { padding: $spacer-4; height: 320px }
-.chart-snapshot { margin-top: $spacer-4; }
+.chart-card { padding: $spacer-3; height: 360px; border-radius:$border-radius }
+.chart-snapshot { margin-top: $spacer-3; }
