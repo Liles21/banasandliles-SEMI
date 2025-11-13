@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom";
 import "./bootstrap";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { UserProvider } from "./context/UserContext";
 import axios from "axios";
 
 // Pages / Components
@@ -29,8 +30,9 @@ if (!axios.defaults.baseURL) {
 
 const App = () => {
 	return (
-		<BrowserRouter>
-			<Routes>
+			<BrowserRouter>
+				<UserProvider>
+				<Routes>
 				<Route path="/login" element={<Login />} />
 				<Route path="/register" element={<Register />} />
 
@@ -52,7 +54,8 @@ const App = () => {
 				</Route>
 
 				<Route path="*" element={<Navigate to="/" replace />} />
-			</Routes>
+					</Routes>
+					</UserProvider>
 		</BrowserRouter>
 	);
 };

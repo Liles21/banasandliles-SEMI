@@ -11,6 +11,7 @@
   gap: $spacer-3;
   border-right: 1px solid rgba(255,255,255,0.03);
   font-family: $font-family-sans;
+  position: relative; /* allow absolute positioning of the logout control */
 }
 
 .app-sidebar .brand {
@@ -30,7 +31,7 @@
   color: rgba(255,255,255,0.75);
 }
 
-.app-sidebar .nav-list {
+.app-sidebar .nav-list { 
   width: 100%;
   list-style: none;
   padding: 0;
@@ -39,6 +40,7 @@
   flex-direction: column;
   gap: 10px;
   flex: 0 0 auto;
+  position: relative; /* for absolute-positioned logout */
 }
 
 .app-sidebar .nav-list li { width:100%; }
@@ -112,17 +114,36 @@
 
 .app-sidebar .logout-wrap{ width:100%; display:flex; justify-content:flex-start; padding-top:10px }
 .app-sidebar .logout-btn{
-  padding:8px 12px;
-  border-radius:8px;
+  padding:0; /* make it text-sized, not a big button */
+  border-radius:6px;
   text-align:left;
-  font-size:14px;
+  font-size:16px;
   color:#e53935;
   background:transparent;
   border:0;
+  width:auto;
+}
+.app-sidebar .logout-btn:hover{ color:#ff6b6b; text-decoration: none }
+
+/* Right-align the logout control inside the sidebar nav */
+.app-sidebar .logout-item{
+  /* place logout inline in the nav flow directly after "My Profile" */
+  position: static; /* flow with other nav items */
+  display: block;
+  width: 100%;
+  margin-top: 6px; /* small gap under My Profile */
+}
+.app-sidebar .logout-item .logout-btn{
+  text-align: left; /* align like other nav links */
+  padding-left: 46px; /* align text with nav labels (accounts for icon width + gap) */
 }
 
 /* space at the bottom so logout sits above the edge */
 .app-sidebar{ padding-bottom:$spacer-5 }
+
+/* Sidebar footer user badge (matches screenshot) */
+/* user badge was removed per design; keep class empty to avoid layout shifts if referenced */
+.sidebar-user-badge{ display:none }
 
 /* responsive tweaks */
 @media (max-width:900px){
@@ -138,4 +159,5 @@
   .app-sidebar .nav-link{ justify-content:center; padding:8px }
   .app-sidebar .nav-link span{ display:none }
   .app-sidebar .logout-btn{ display:none }
+  .sidebar-user-badge{ display:none }
 }

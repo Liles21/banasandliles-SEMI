@@ -53,15 +53,27 @@ class StudentController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'student_number'=>'required|unique:students,student_number',
-            'first_name'=>'required|string',
-            'last_name'=>'required|string',
-            'major_id'=>'nullable|exists:majors,id',
-            'department_id'=>'nullable|exists:departments,id',
-            'academic_year_id'=>'nullable|exists:academic_years,id',
-            'email'=>'nullable|email',
-            'birthdate'=>'nullable|date'
+            'student_number'    => 'required|unique:students,student_number',
+            'first_name'        => 'required|string',
+            'last_name'         => 'required|string',
+            'middle_name'       => 'nullable|string',
+            'gender'            => 'nullable|string',
+            'birthdate'         => 'nullable|date',
+            'date_of_birth'     => 'nullable|date',
+            'email'             => 'nullable|email',
+            'phone'             => 'nullable|string',
+            'home_address'      => 'nullable|string',
+            // Accept course id here (coming from Course management). Do not enforce foreign table check.
+            'major_id'          => 'nullable|integer',
+            'department_id'     => 'nullable|exists:departments,id',
+            'academic_year_id'  => 'nullable|exists:academic_years,id',
+            'enrolled_date'     => 'nullable|date',
+            'status'            => 'nullable|string',
         ]);
+        if (empty($data['birthdate']) && !empty($data['date_of_birth'])) {
+            $data['birthdate'] = $data['date_of_birth'];
+        }
+        unset($data['date_of_birth']);
 
         $student = Student::create($data);
         return response()->json($student,201);
@@ -75,15 +87,27 @@ class StudentController extends Controller
     public function update(Request $request, Student $student)
     {
         $data = $request->validate([
-            'student_number'=>'required|unique:students,student_number,'.$student->id,
-            'first_name'=>'required|string',
-            'last_name'=>'required|string',
-            'major_id'=>'nullable|exists:majors,id',
-            'department_id'=>'nullable|exists:departments,id',
-            'academic_year_id'=>'nullable|exists:academic_years,id',
-            'email'=>'nullable|email',
-            'birthdate'=>'nullable|date'
+            'student_number'    => 'required|unique:students,student_number,'.$student->id,
+            'first_name'        => 'required|string',
+            'last_name'         => 'required|string',
+            'middle_name'       => 'nullable|string',
+            'gender'            => 'nullable|string',
+            'birthdate'         => 'nullable|date',
+            'date_of_birth'     => 'nullable|date',
+            'email'             => 'nullable|email',
+            'phone'             => 'nullable|string',
+            'home_address'      => 'nullable|string',
+            // Accept course id here (coming from Course management). Do not enforce foreign table check.
+            'major_id'          => 'nullable|integer',
+            'department_id'     => 'nullable|exists:departments,id',
+            'academic_year_id'  => 'nullable|exists:academic_years,id',
+            'enrolled_date'     => 'nullable|date',
+            'status'            => 'nullable|string',
         ]);
+        if (empty($data['birthdate']) && !empty($data['date_of_birth'])) {
+            $data['birthdate'] = $data['date_of_birth'];
+        }
+        unset($data['date_of_birth']);
 
         $student->update($data);
         return response()->json($student);

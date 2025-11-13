@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useUser } from "../../context/UserContext";
 
 const Profile = () => {
 	const [user, setUser] = useState(null);
+	const userCtx = useUser();
 	const [profile, setProfile] = useState({ name: "", email: "" });
 	const [passwords, setPasswords] = useState({
 		current_password: "",
@@ -22,9 +24,14 @@ const Profile = () => {
 	const updateProfile = async (e) => {
 		e.preventDefault();
 		setMessage("");
-		try {
-			const res = await axios.put("/profile", profile, { headers });
-			setMessage("✅ " + res.data.message);
+			try {
+				// Only send name to avoid changing other fields inadvertently
+				const res = await axios.put("/profile", { name: profile.name }, { headers });
+				setMessage("✅ " + res.data.message);
+						// Update global user context so sidebar/header reflects new name immediately
+						if (userCtx?.setUser) {
+							userCtx.setUser({ ...(userCtx.user || {}), name: profile.name, email: profile.email });
+						}
 		} catch {
 			setMessage("❌ Failed to update profile.");
 		}
@@ -70,8 +77,7 @@ const Profile = () => {
 								type="email"
 								name="email"
 								value={profile.email}
-								onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-								required
+								readOnly
 							/>
 						</div>
 						<button className="btn btn-primary">Update Profile</button>

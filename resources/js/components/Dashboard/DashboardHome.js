@@ -26,24 +26,23 @@ const DashboardHome = () => {
 
   if (!summary) return <p>Loading dashboard...</p>;
 
+  // Show only four cards in this specific order and without any subtext lines
   const cards = [
-    { label: "Students", value: summary.students, icon: "🎓", color: "primary" },
-    { label: "Faculty", value: summary.faculties, icon: "👨‍🏫", color: "success" },
-    { label: "Departments", value: summary.departments, icon: "🏢", color: "info" },
-    { label: "Courses", value: summary.courses, icon: "📘", color: "warning" },
-    { label: "Majors", value: summary.majors, icon: "📚", color: "secondary" },
-    { label: "Academic Years", value: summary.academic_years, icon: "📅", color: "danger" },
+    { label: "Total Faculty", value: summary.faculties, icon: "👥", color: "success" },
+    { label: "Total Students", value: summary.students, icon: "🎓", color: "primary" },
+    { label: "Active Departments", value: summary.departments, icon: "🏢", color: "info" },
+    { label: "Active Courses", value: summary.courses, icon: "📘", color: "warning" },
   ];
 
   return (
   <div className="dashboard-home container-wide">
       <div className="top-cards row gx-3">
-        {cards.slice(0, 4).map((card, i) => (
+        {cards.map((card, i) => (
           <div key={i} className="col-md-3 mb-3">
             <div className={`stat-card card h-100 border-0 shadow-sm`}>
               <div className="card-body d-flex justify-content-between align-items-start">
                 <div>
-                  <p className="stat-label text-muted">{card.label}</p>
+                  <p className="stat-label text-muted" style={{marginBottom: 6}}>{card.label}</p>
                   <h3 className="stat-value">{card.value}</h3>
                 </div>
                 <div className="stat-icon" aria-hidden>
@@ -59,15 +58,16 @@ const DashboardHome = () => {
         <div className="col-lg-7 mb-4">
           <div className="card h-100 shadow-sm">
             <div className="card-body">
-              <h5 className="card-title">Students by Major</h5>
+              <h5 className="card-title">Students per Department</h5>
               <Bar
                 data={{
-                  labels: summary.students_by_major_items.map(i => i.name),
+                  labels: (summary.students_by_department_items || []).map(i => i.code || i.name),
                   datasets: [
                     {
                       label: "Students",
-                      data: summary.students_by_major_items.map(i => i.count),
-                      backgroundColor: '#ff6b24',
+                      data: (summary.students_by_department_items || []).map(i => i.count),
+                      backgroundColor: '#5b8def',
+                      borderRadius: 6,
                     },
                   ],
                 }}
@@ -77,10 +77,11 @@ const DashboardHome = () => {
                   onClick: (evt, elements) => {
                     if (!elements.length) return;
                     const idx = elements[0].index;
-                    const item = summary.students_by_major_items[idx];
+                    const src = summary.students_by_department_items || [];
+                    const item = src[idx];
                     if (item) {
-                      // navigate to students list filtered by major
-                      navigate(`/students?major_id=${item.id}`);
+                      // navigate to students list filtered by department
+                      navigate(`/students?department_id=${item.id}`);
                     }
                   }
                 }}

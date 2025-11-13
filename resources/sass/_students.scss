@@ -1,5 +1,7 @@
 // Students list and form styles
 
+/* .student-page padding removed to restore previous student layout */
+
 .students-list {
   .search-row { display:flex; gap:$spacer-2; margin-bottom:$spacer-3; }
 
@@ -10,6 +12,63 @@
   .form-row { display:flex; gap:$spacer-2; }
   .avatar { width:56px; height:56px; border-radius:50%; overflow:hidden; }
 }
+
+/* Card-based students list (matches screenshot) */
+.student-list { margin-top: 0; }
+
+.student-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 14px 40px rgba(16,24,40,0.06);
+  position: relative;
+  margin-bottom: $spacer-4;
+}
+
+.left-accent { position: relative; }
+.left-accent:before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg,#3b82f6,#6366f1); // blue accent for students
+}
+
+.student-avatar { width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:#1e40af; background:linear-gradient(180deg,#fff,#e0f2ff); border:4px solid rgba(59,130,246,0.15); }
+.student-avatar-img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:4px solid rgba(59,130,246,0.15); }
+
+.search-panel { border-radius: 14px; box-shadow: 0 10px 30px rgba(16,24,40,0.04); border:1px solid rgba(0,0,0,0.04); padding: 12px; }
+.search-input-wrapper { position: relative; }
+.search-input { height:52px; border-radius:10px; padding-left:48px; background:#f7f7f8; border:1px solid rgba(0,0,0,0.04); }
+.filter-select { position: relative; display:inline-block; width: 220px; }
+.filter-select .form-select { height:52px; border-radius:10px; padding-left:44px; padding-right:36px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.search-icon { position:absolute; left:18px; top:50%; transform:translateY(-50%); width:18px; height:18px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'><circle cx='11' cy='11' r='7'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>") no-repeat center/contain; }
+.btn-filter, .btn-filter { background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:10px; padding:8px 12px; }
+
+.badge { display:inline-block; padding:0.35rem 0.7rem; border-radius:999px; margin-right:8px; font-size:13px; border:1px solid transparent; }
+/* Blue: Student ID */
+.badge-id { background:#eef2ff; color:#1e40af; border-color: rgba(59,130,246,0.12); }
+/* Violet: Department */
+.badge-dept { background:#faf5ff; color:#6b21a8; border-color: rgba(139,92,246,0.15); }
+/* Green: Enrolled Course */
+.badge-major { background:#ecfdf5; color:#065f46; border-color: rgba(6,95,70,0.08); }
+/* Gold: School Year */
+.badge-year { background:#fff7ed; color:#b45309; border-color: rgba(245,158,11,0.12); }
+/* Keep gender as subtle pill */
+.badge-gender { background:#f0fbff; color:#0369a1; border-color: rgba(3,105,161,0.12); }
+
+.details-row { border-radius:12px; background:#f8fafc; border:1px solid rgba(0,0,0,0.06); }
+.details-row .col { padding:18px 8px; }
+.details-row .col:not(:last-child) { border-right:1px solid rgba(0,0,0,0.06); }
+.details-row small.text-muted { display:block; margin-bottom:6px; }
+
+.btn-edit { background:#fff; border:1px solid rgba(59,130,246,0.22); color:#2563eb; border-radius:8px; padding:8px 12px; }
+.btn-edit:hover{ background: rgba(59,130,246,0.03); }
+.btn-archive{ background:#fff; border:1px solid rgba(252,165,165,0.6); color:#ef4444; border-radius:8px; padding:8px 12px; }
+
 
 // Modal styles for Add/Edit Student (matches provided screenshots)
 .student-modal-overlay {

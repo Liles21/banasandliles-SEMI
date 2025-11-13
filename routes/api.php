@@ -68,5 +68,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Reports (simple endpoints)
     Route::get('reports/students-by-major', [\App\Http\Controllers\Api\ReportController::class,'studentsByMajor']);
     Route::get('reports/faculty-by-department', [\App\Http\Controllers\Api\ReportController::class,'facultyByDepartment']);
+    // Detailed report rows
+    Route::get('reports/students', [\App\Http\Controllers\Api\ReportController::class,'students']);
+    Route::get('reports/faculty', [\App\Http\Controllers\Api\ReportController::class,'faculty']);
 });
 

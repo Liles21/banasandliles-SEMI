@@ -1,0 +1,156 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Bar, Pie } from "react-chartjs-2";
+import { useNavigate } from "react-router-dom";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+
+  ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
+
+const DashboardHome = () => {
+  const [summary, setSummary] = useState(null);
+  const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` };
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    axios.get("/dashboard-summary", { headers }).then((res) => setSummary(res.data));
+  }, []);
+
+  if (!summary) return <p>Loading dashboard...</p>;
+
+  const cards = [
+    { label: "All Student", value: summary.students, icon: "🎓", color: "primary" },
+    { label: "All Faculty", value: summary.faculties, icon: "👨‍🏫", color: "success" },
+    { label: "Active Departments", value: summary.departments, icon: "🏢", color: "info" },
+    { label: "Active Courses", value: summary.courses, icon: "📘", color: "warning" },
+    { label: "Majors", value: summary.majors, icon: "📚", color: "secondary" },
+    { label: "Academic Years", value: summary.academic_years, icon: "📅", color: "danger" },
+  ];
+
+  return (
+  <div className="dashboard-home container-wide">
+      <div className="top-cards row gx-3">
+        {cards.slice(0, 4).map((card, i) => (
+          <div key={i} className="col-md-3 mb-3">
+            <div className={`stat-card card h-100 border-0 shadow-sm`}>
+              <div className="card-body" style={{ position: 'relative', padding: '28px 22px' }}>
+                {/* Top-right icon in a small circle (20x20 icon) */}
+                <div
+                  className="stat-icon-circle"
+                  aria-hidden
+                  style={{
+                    position: 'absolute',
+                    top: 18,
+                    right: 18,
+                    width: 40,
+                    height: 40,
+                    borderRadius: '50%',
+                    background: '#f5f7fb',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: 'inset 0 0 0 6px rgba(255,255,255,0.6)'
+                  }}
+                >
+                  <span style={{ fontSize: 20, lineHeight: 1 }}>{card.icon}</span>
+                </div>
+
+                {/* Left-aligned label and value */}
+                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
+                  {/* Label as h4 with medium weight and ~24px */}
+                  <h4 className="text-m font-MEDIUM" style={{ fontSize: 24, fontWeight: 500, margin: '0 0 8px 0', color: '#222' }}>{card.label}</h4>
+
+                  {/* Value as large bold text (~36px) matching text-3xl font-bold */}
+                  <div className="text-3xl font-bold" style={{ fontSize: 36, fontWeight: 700, marginTop: 8, lineHeight: 1 }}>{card.value}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="charts row mt-4 gx-4">
+        <div className="col-lg-7 mb-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body">
+              <h5 className="card-title">Students by Major</h5>
+              <Bar
+                data={{
+                  labels: summary.students_by_major_items.map(i => i.name),
+                  datasets: [
+                    {
+                      label: "Students",
+                      data: summary.students_by_major_items.map(i => i.count),
+                      backgroundColor: '#ff6b24',
+                    },
+                  ],
+                }}
+                options={{
+                  responsive: true,
+                  plugins: { legend: { display: false } },
+                  onClick: (evt, elements) => {
+                    if (!elements.length) return;
+                    const idx = elements[0].index;
+                    const item = summary.students_by_major_items[idx];
+                    if (item) {
+                      // navigate to students list filtered by major
+                      navigate(`/students?major_id=${item.id}`);
+                    }
+                  }
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="col-lg-5 mb-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body">
+              <h5 className="card-title">Faculty by Department</h5>
+              <div style={{height: 320}}>
+                <Pie
+                  data={{
+                    labels: summary.faculty_by_department_items.map(i => i.name),
+                    datasets: [
+                      {
+                        data: summary.faculty_by_department_items.map(i => i.count),
+                        backgroundColor: ['#ff5a1f', '#00a79d', '#0b6670', '#ffc107', '#0b3b4a'],
+                        hoverOffset: 6,
+                      },
+                    ],
+                  }}
+                  options={{
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                      legend: { position: 'right', labels: { boxWidth: 12 } },
+                      tooltip: { enabled: true },
+                    },
+                    onClick: (evt, elements) => {
+                      if (!elements.length) return;
+                      const idx = elements[0].index;
+                      const item = summary.faculty_by_department_items[idx];
+                      if (item) {
+                        navigate(`/faculty?department_id=${item.id}`);
+                      }
+                    }
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DashboardHome;

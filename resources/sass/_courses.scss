@@ -1,0 +1,39 @@
+// Courses page styles to match the requested card UI
+.courses-page{
+  .courses-header{ display:flex; justify-content:space-between; align-items:center; padding:4px 0 }
+  .add-course-btn{ background: linear-gradient(90deg,#3366ff,#7b4dff); border:none; color:#fff }
+
+  .course-form-modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.35); backdrop-filter:blur(2px); z-index:1050 }
+  .course-form-card{ position:relative; width:880px; background:#fff; border-radius:14px; padding:22px 22px 20px; box-shadow:0 20px 50px rgba(2,6,23,0.18) }
+  .course-form-card .btn-close-x{ position:absolute; right:14px; top:12px; border-radius:10px; padding:6px 8px; background:#f1f5f9; border:1px solid #e2e8f0 }
+  .course-form-card .modal-title{ font-weight:700 }
+  .course-form-card .form-label{ color:#0b1020 }
+  .course-form-card .form-text{ color:#64748b }
+  .course-form-card .form-control,
+  .course-form-card .form-select{ border-radius:12px; padding:10px 12px; border-color:#e2e8f0 }
+  .course-form-card .btn-dark{ background:#0f172a; border-color:#0f172a; border-radius:12px; padding:10px 16px }
+
+  .courses-list{ display:flex; flex-direction:column; gap:18px }
+  .course-card{ position:relative; display:block; background:#fff; border-radius:16px; padding:26px 28px; box-shadow:0 12px 28px rgba(0,0,0,0.05); overflow:hidden; border:1px solid #e6edff; transition: box-shadow .15s ease }
+  .course-card:hover{ box-shadow:0 18px 42px rgba(0,0,0,0.08) }
+  .course-card .left-accent{ display:none }
+  .course-card .card-body{ margin-left:0; display:flex; justify-content:space-between; align-items:center; gap:18px }
+  .course-card .tags{ display:flex; gap:8px }
+  .course-card .tag{ display:inline-block; padding:6px 10px; border-radius:999px; font-size:13px; font-weight:600 }
+  .course-card .tag.code{ background:#eef4ff; color:#2f5ee6; border:1px solid rgba(47,94,230,0.25) }
+  .course-card .tag.dept{ background:#f7f0ff; color:#7b4dff }
+  .course-card .card-title{ margin:6px 0 8px; font-size:20px }
+  .course-card .card-desc{ margin:0 0 10px; color:rgba(0,0,0,0.6) }
+  .course-card .actions{ display:flex; gap:12px; align-items:center }
+  .course-card .actions .btn{ border-radius:12px; padding:8px 14px; display:inline-flex; align-items:center; gap:8px }
+  .course-card .actions .btn-outline-primary{ border:1px solid rgba(47,94,230,0.25); color:#2f5ee6; background:#fff }
+  .course-card .actions .btn-outline-danger{ border:1px solid rgba(239,68,68,0.25); color:#ef4444; background:#fff }
+  .add-course-btn{ background: linear-gradient(90deg,#2f80ed,#6e5bff); border:none; color:#fff; border-radius:12px; padding:10px 16px; display:inline-flex; align-items:center; box-shadow:0 10px 24px rgba(47,94,230,0.18) }
+
+  /* responsive */
+  @media (max-width:900px){
+    .course-form-card{ width:92% }
+    .course-card .card-top{ flex-direction:column }
+    .course-card .actions{ align-items:flex-start }
+  }
+}

@@ -25,6 +25,7 @@
         "resolve-url-loader": "^5.0.0",
         "sass": "^1.32.11",
         "sass-loader": "^11.0.1",
-        "sweetalert2": "^11.25.0"
+        "sweetalert2": "^11.25.0",
+        "xlsx": "^0.18.5"
     }
 }

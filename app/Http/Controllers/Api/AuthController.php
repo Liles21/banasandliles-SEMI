@@ -66,12 +66,13 @@ class AuthController extends Controller
     public function updateProfile(Request $request)
     {
         $user = $request->user();
+        // Only allow changing the name; keep email unchanged
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,'.$user->id,
         ]);
 
-        $user->update($data);
+        $user->name = $data['name'];
+        $user->save();
         return response()->json(['message' => 'Profile updated', 'user' => $user]);
     }
 

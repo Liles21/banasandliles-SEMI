@@ -11992,6 +11992,7 @@ textarea.form-control-lg {
   gap: 1rem;
   border-right: 1px solid rgba(255, 255, 255, 0.03);
   font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  position: relative; /* allow absolute positioning of the logout control */
 }
 
 .app-sidebar .brand {
@@ -12020,6 +12021,7 @@ textarea.form-control-lg {
   flex-direction: column;
   gap: 10px;
   flex: 0 0 auto;
+  position: relative; /* for absolute-positioned logout */
 }
 
 .app-sidebar .nav-list li {
@@ -12126,18 +12128,44 @@ textarea.form-control-lg {
 }
 
 .app-sidebar .logout-btn {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 0; /* make it text-sized, not a big button */
+  border-radius: 6px;
   text-align: left;
-  font-size: 14px;
+  font-size: 16px;
   color: #e53935;
   background: transparent;
   border: 0;
+  width: auto;
+}
+
+.app-sidebar .logout-btn:hover {
+  color: #ff6b6b;
+  text-decoration: none;
+}
+
+/* Right-align the logout control inside the sidebar nav */
+.app-sidebar .logout-item {
+  /* place logout inline in the nav flow directly after "My Profile" */
+  position: static; /* flow with other nav items */
+  display: block;
+  width: 100%;
+  margin-top: 6px; /* small gap under My Profile */
+}
+
+.app-sidebar .logout-item .logout-btn {
+  text-align: left; /* align like other nav links */
+  padding-left: 46px; /* align text with nav labels (accounts for icon width + gap) */
 }
 
 /* space at the bottom so logout sits above the edge */
 .app-sidebar {
   padding-bottom: 3rem;
+}
+
+/* Sidebar footer user badge (matches screenshot) */
+/* user badge was removed per design; keep class empty to avoid layout shifts if referenced */
+.sidebar-user-badge {
+  display: none;
 }
 
 /* responsive tweaks */
@@ -12172,6 +12200,9 @@ textarea.form-control-lg {
     display: none;
   }
   .app-sidebar .logout-btn {
+    display: none;
+  }
+  .sidebar-user-badge {
     display: none;
   }
 }
@@ -12258,6 +12289,23 @@ textarea.form-control-lg {
   margin-top: 1rem;
 }
 
+.faculty-page {
+  /* Ensure filter controls keep a consistent visual size */
+}
+.faculty-page .filter-select {
+  position: relative;
+  display: inline-block;
+  width: 220px;
+}
+.faculty-page .filter-select .form-select {
+  height: 52px;
+  border-radius: 10px;
+  padding-left: 44px;
+  padding-right: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .faculty-page .faculty-header {
   display: flex;
   justify-content: space-between;
@@ -12266,32 +12314,146 @@ textarea.form-control-lg {
 }
 .faculty-page .card {
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(20, 20, 36, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(20, 20, 36, 0.06);
   padding: 1rem;
   margin-bottom: 1.5rem;
 }
-.faculty-page .faculty-table {
-  width: 100%;
-  border-collapse: collapse;
+.faculty-page {
+  /* Card-based list (replaces table) */
 }
-.faculty-page .faculty-table thead th {
-  background: #fafafa;
-  font-weight: 600;
-  padding: 0.9rem;
-  text-align: left;
+.faculty-page .faculty-list {
+  margin-top: 0;
 }
-.faculty-page .faculty-table tbody td {
-  padding: 0.75rem;
-  border-top: 1px solid #eef0f2;
+.faculty-page .faculty-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 14px 40px rgba(16, 24, 40, 0.06);
+  position: relative;
+  margin-bottom: 1.5rem;
 }
-.faculty-page .faculty-table .actions {
+.faculty-page .left-accent {
+  position: relative;
+}
+.faculty-page .left-accent:before {
+  content: none;
+  display: none;
+}
+.faculty-page .faculty-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #6b21a8;
+  background: linear-gradient(180deg, #fff, #f3e8ff);
+  border: 4px solid rgba(139, 92, 246, 0.15);
 }
-.faculty-page .faculty-table .actions .btn {
-  padding: 0.4rem 0.6rem;
+.faculty-page .faculty-avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 4px solid rgba(139, 92, 246, 0.15);
+}
+.faculty-page .badge {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  margin-right: 0.5rem;
   font-size: 0.85rem;
+}
+.faculty-page {
+  /* Blue: Faculty ID */
+}
+.faculty-page .badge-id {
+  background: #eef2ff;
+  color: #1e40af;
+  border: 1px solid rgba(59, 130, 246, 0.12);
+}
+.faculty-page {
+  /* Violet: Department */
+}
+.faculty-page .badge-dept {
+  background: #faf5ff;
+  color: #6b21a8;
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+.faculty-page {
+  /* Green: Teaching Course */
+}
+.faculty-page .badge-major {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid rgba(6, 95, 70, 0.08);
+}
+.faculty-page {
+  /* Gold: Position */
+}
+.faculty-page .badge-position {
+  background: #fff7ed;
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.08);
+}
+.faculty-page {
+  /* Keep gender as a neutral pill */
+}
+.faculty-page .badge-gender {
+  background: #f0fbff;
+  color: #0369a1;
+  border: 1px solid rgba(3, 105, 161, 0.12);
+}
+.faculty-page .details-row {
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.faculty-page .details-row .col {
+  padding: 18px 8px;
+}
+.faculty-page .details-row .col:not(:last-child) {
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+.faculty-page .btn-edit {
+  background: #fff;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  color: #7c3aed;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.faculty-page .btn-archive {
+  background: #fff;
+  border: 1px solid rgba(252, 165, 165, 0.6);
+  color: #ef4444;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.faculty-page .btn-ico {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.faculty-page .btn-ico.edit {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'%3E%3C/path%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z'%3E%3C/path%3E%3C/svg%3E");
+}
+.faculty-page .btn-ico.trash {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'%3E%3C/polyline%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'%3E%3C/path%3E%3Cline x1='10' y1='11' x2='10' y2='17'%3E%3C/line%3E%3Cline x1='14' y1='11' x2='14' y2='17'%3E%3C/line%3E%3C/svg%3E");
+}
+.faculty-page .action-group {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 .faculty-page .faculty-form .row {
   gap: 0.5rem;
@@ -12407,25 +12569,71 @@ textarea.form-control-lg {
   align-items: center;
 }
 .reports-page .report-toggle {
-  display: inline-flex;
-  background: #f5f7fb;
-  border-radius: 8px;
-  padding: 4px;
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.reports-page .report-toggle button {
-  border: none;
-  background: transparent;
-  padding: 10px 18px;
+.reports-page {
+  /* configuration card accent and header */
+}
+.reports-page .config-card {
+  position: relative;
+  padding-left: 34px;
+  overflow: visible;
+}
+.reports-page .config-card .card-accent {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  background: #00b074;
   border-radius: 6px;
-  font-weight: 600;
-  color: #000;
-  cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease;
 }
-.reports-page .report-toggle .active {
-  background: #0b0b14;
+.reports-page .config-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.reports-page .config-icon {
+  width: 36px;
+  height: 36px;
+  background: #e9f8f0;
+  color: #0a6f45;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reports-page .config-title {
+  font-weight: 600;
+}
+.reports-page {
+  /* toggle buttons */
+}
+.reports-page .toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+.reports-page .toggle-btn .icon {
+  opacity: 0.9;
+}
+.reports-page .toggle-btn.active {
+  background: linear-gradient(90deg, #3366ff, #7b4dff);
   color: #fff;
+}
+.reports-page .toggle-btn.outline {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.7);
 }
 .reports-page .filter-select {
   background: #f4f5f7;
@@ -12435,11 +12643,28 @@ textarea.form-control-lg {
   border: 1px solid transparent;
 }
 .reports-page .generate-btn {
-  background: #0b0b14;
+  background: #00a86b;
   color: #fff;
   border-radius: 8px;
   padding: 10px 14px;
   border: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.reports-page .generate-btn .dl {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.reports-page .label-small {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 6px;
+}
+.reports-page .filter-group {
+  display: flex;
+  flex-direction: column;
 }
 .reports-page .report-preview {
   margin-top: 18px;
@@ -12450,21 +12675,50 @@ textarea.form-control-lg {
   padding: 18px;
   border: 1px solid rgba(0, 0, 0, 0.05);
 }
-.reports-page .report-preview table {
+.reports-page .report-preview .preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.reports-page .report-preview .preview-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.reports-page .report-preview .preview-icon {
+  width: 36px;
+  height: 36px;
+  background: #eef6ff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reports-page .report-preview .records-badge {
+  background: #e8f0ff;
+  color: #2b65d9;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.reports-page .report-preview table.report-table {
   width: 100%;
   border-collapse: collapse;
+  margin-top: 12px;
 }
-.reports-page .report-preview th, .reports-page .report-preview td {
-  padding: 10px 12px;
+.reports-page .report-preview .report-table th, .reports-page .report-preview .report-table td {
+  padding: 14px 12px;
   text-align: left;
   border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
-.reports-page .report-preview th {
-  font-weight: 600;
-  color: #000;
+.reports-page .report-preview .report-table th {
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 14px;
 }
-.reports-page .report-preview td {
-  color: rgba(0, 0, 0, 0.65);
+.reports-page .report-preview .report-table td {
+  color: rgba(0, 0, 0, 0.64);
+  font-size: 13px;
 }
 .reports-page .report-preview .badge-active {
   background: #0b0b14;
@@ -12504,7 +12758,39 @@ textarea.form-control-lg {
 }
 
 .settings-tabs .nav-tabs {
+  display: flex;
+  gap: 14px;
+  background: #f2f3f5;
+  border-radius: 16px;
+  padding: 12px;
   margin-bottom: 1rem;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.02);
+  border: 0;
+}
+.settings-tabs .nav-tabs .nav-item {
+  flex: 1;
+}
+.settings-tabs .nav-tabs .nav-link {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 24px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.78);
+  border: none;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.settings-tabs .nav-tabs .nav-link:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.settings-tabs .nav-tabs .nav-link.active {
+  background: linear-gradient(90deg, #7b4dff, #5b2ded);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(123, 77, 255, 0.2);
 }
 .settings-tabs .tab-panel {
   background: #ffffff;
@@ -12512,6 +12798,21 @@ textarea.form-control-lg {
   border-radius: 0.6rem;
 }
 
+.settings-wrapper .settings-header {
+  margin-bottom: 18px;
+}
+.settings-wrapper .settings-icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+.settings-wrapper .settings-header h2, .settings-wrapper .settings-header .h2 {
+  font-weight: 700;
+}
+
+/* .student-page padding removed to restore previous student layout */
 .students-list .search-row {
   display: flex;
   gap: 0.5rem;
@@ -12530,6 +12831,192 @@ textarea.form-control-lg {
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
+}
+
+/* Card-based students list (matches screenshot) */
+.student-list {
+  margin-top: 0;
+}
+
+.student-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 14px 40px rgba(16, 24, 40, 0.06);
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.left-accent {
+  position: relative;
+}
+
+.left-accent:before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #3b82f6, #6366f1);
+}
+
+.student-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #1e40af;
+  background: linear-gradient(180deg, #fff, #e0f2ff);
+  border: 4px solid rgba(59, 130, 246, 0.15);
+}
+
+.student-avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 4px solid rgba(59, 130, 246, 0.15);
+}
+
+.search-panel {
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 12px;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input {
+  height: 52px;
+  border-radius: 10px;
+  padding-left: 48px;
+  background: #f7f7f8;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.filter-select {
+  position: relative;
+  display: inline-block;
+  width: 220px;
+}
+
+.filter-select .form-select {
+  height: 52px;
+  border-radius: 10px;
+  padding-left: 44px;
+  padding-right: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'><circle cx='11' cy='11' r='7'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>") no-repeat center/contain;
+}
+
+.btn-filter, .btn-filter {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  margin-right: 8px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+/* Blue: Student ID */
+.badge-id {
+  background: #eef2ff;
+  color: #1e40af;
+  border-color: rgba(59, 130, 246, 0.12);
+}
+
+/* Violet: Department */
+.badge-dept {
+  background: #faf5ff;
+  color: #6b21a8;
+  border-color: rgba(139, 92, 246, 0.15);
+}
+
+/* Green: Enrolled Course */
+.badge-major {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: rgba(6, 95, 70, 0.08);
+}
+
+/* Gold: School Year */
+.badge-year {
+  background: #fff7ed;
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.12);
+}
+
+/* Keep gender as subtle pill */
+.badge-gender {
+  background: #f0fbff;
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.12);
+}
+
+.details-row {
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.details-row .col {
+  padding: 18px 8px;
+}
+
+.details-row .col:not(:last-child) {
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.details-row small.text-muted, .details-row .text-muted.small {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.btn-edit {
+  background: #fff;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  color: #2563eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.btn-edit:hover {
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.btn-archive {
+  background: #fff;
+  border: 1px solid rgba(252, 165, 165, 0.6);
+  color: #ef4444;
+  border-radius: 8px;
+  padding: 8px 12px;
 }
 
 .student-modal-overlay {

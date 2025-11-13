@@ -1,8 +1,10 @@
 import React from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useUser } from "../../context/UserContext";
 
 const Layout = () => {
   const navigate = useNavigate();
+  const { user } = useUser();
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -79,8 +81,8 @@ const Layout = () => {
               <span>My Profile</span>
             </NavLink>
           </li>
-          <li className="nav-item">
-            <button className="logout-btn btn btn-outline-light w-100 mt-3" onClick={logout} aria-label="Logout">Logout</button>
+          <li className="nav-item logout-item">
+            <button className="logout-btn" onClick={logout} aria-label="Logout">Logout</button>
           </li>
         </ul>
       </aside>
@@ -88,6 +90,7 @@ const Layout = () => {
       <main className="flex-grow-1 p-4 bg-light overflow-auto">
         <Outlet />
       </main>
+
     </div>
   );
 };

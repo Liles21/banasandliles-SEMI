@@ -1,0 +1,47 @@
+// Departments card styles (match screenshot)
+.departments-page{
+  .courses-header{ display:flex; justify-content:space-between; align-items:center; padding:4px 0 }
+  .add-dept-btn{ background: linear-gradient(90deg,#7b4dff,#b14dff); border:none; color:#fff }
+
+  .course-form-modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25); z-index:50 }
+  .course-form-card{ width:880px; background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(10,10,10,0.08) }
+
+  .courses-list{ display:flex; flex-direction:column; gap:20px }
+  .course-card{
+    position:relative;
+    display:block;
+    background:#ffffff;
+    border-radius:20px;
+    padding:26px 28px;
+    border:1.5px solid #d6c4ff; /* more visible border */
+    box-shadow:0 10px 24px rgba(123,77,255,0.08), 0 1px 2px rgba(0,0,0,0.03);
+    overflow:hidden;
+    transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  // Hide left accent for departments to match screenshot
+  .course-card .left-accent{ display:none }
+  .course-card .card-body{ margin-left:0; display:flex; justify-content:space-between; align-items:center; gap:18px }
+  .course-card .tags{ display:flex; gap:8px }
+  .course-card .tag{ display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; line-height:1; font-weight:700 }
+  .course-card .tag.code{ background:#f5ecff; color:#7b4dff; border:1px solid rgba(123,77,255,0.35) }
+  .course-card:hover{ box-shadow:0 18px 42px rgba(123,77,255,0.12), 0 2px 4px rgba(0,0,0,0.05); border-color:#c9b3ff }
+  .course-card{ transition: box-shadow .15s ease }
+  .course-card .card-title{ margin:6px 0 8px; font-size:20px }
+  .course-card .card-desc{ margin:0 0 10px; color:rgba(0,0,0,0.6) }
+  .course-card .actions{ display:flex; gap:12px; align-items:center }
+  .course-card .actions .btn{ border-radius:12px; padding:8px 14px; display:inline-flex; align-items:center; gap:8px }
+  .course-card .actions .btn svg{ color:currentColor }
+  .course-card .actions .btn-outline-primary{ border:1px solid #a78bfa; color:#7b4dff; background:#fff }
+  .course-card .actions .btn-outline-primary:hover{ background:#f5ecff; border-color:#7b4dff }
+  .course-card .actions .btn-outline-danger{ border:1px solid rgba(239,68,68,0.35); color:#ef4444; background:#fff }
+  .course-card .actions .btn-outline-danger:hover{ background:#fff0f0; border-color:#ef4444 }
+
+  // purple gradient add button like screenshot
+  .add-dept-btn{ background: linear-gradient(90deg,#7b4dff,#5b2ded); border:none; color:#fff; border-radius:12px; padding:10px 16px; display:inline-flex; align-items:center; box-shadow:0 10px 24px rgba(123,77,255,0.18) }
+
+  @media (max-width:900px){
+    .course-form-card{ width:92% }
+    .course-card .card-top{ flex-direction:column }
+    .course-card .actions{ align-items:flex-start }
+  }
+}

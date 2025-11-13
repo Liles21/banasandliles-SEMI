@@ -7,9 +7,13 @@ use App\Models\Course;
 
 class CourseController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Course::with('department')->orderBy('code')->get());
+        $q = Course::with('department')->orderBy('code');
+        if ($request->filled('department_id')) {
+            $q->where('department_id', $request->department_id);
+        }
+        return response()->json($q->get());
     }
 
     public function store(Request $request)

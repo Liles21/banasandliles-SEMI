@@ -1,0 +1,31 @@
+.sidebar {
+  width: 240px;
+  background: #f8f9fa;
+  min-height: 100vh;
+  border-right: 1px solid rgba(0,0,0,0.05);
+  padding: 1rem;
+}
+
+.sidebar .brand {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar a {
+  color: #495057;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  background: rgba(0,0,0,0.03);
+  color: #212529;
+}

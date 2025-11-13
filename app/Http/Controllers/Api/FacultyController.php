@@ -16,9 +16,12 @@ class FacultyController extends Controller
             // ignore logging errors
         }
 
-        $q = Faculty::with('department');
+        $q = Faculty::with(['department','major']);
         if (request()->filled('department_id')) {
             $q->where('department_id', request()->department_id);
+        }
+        if (request()->filled('major_id')) {
+            $q->where('major_id', request()->major_id);
         }
 
         if (request()->filled('search')) {
@@ -36,12 +39,34 @@ class FacultyController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'first_name'=>'required|string',
-            'last_name'=>'required|string',
-            'email'=>'required|email|unique:faculties,email',
-            'phone'=>'nullable|string',
-            'department_id'=>'nullable|exists:departments,id'
+            // required
+            'first_name' => 'required|string',
+            'last_name'  => 'required|string',
+            // Allow duplicate emails per request
+            'email'      => 'required|email',
+            // optional personal
+            'middle_name'   => 'nullable|string',
+            'gender'        => 'nullable|string',
+            'date_of_birth' => 'nullable|date',
+            'birthdate'     => 'nullable|date',
+            // contact
+            'phone'        => 'nullable|string',
+            'home_address' => 'nullable|string',
+            // org
+            'department_id'  => 'nullable|exists:departments,id',
+            'major_id'       => 'nullable|integer',
+            'faculty_number' => 'nullable|string',
+            'position'       => 'nullable|string',
+            // employment
+            'hired_date' => 'nullable|date',
+            'status'     => 'nullable|string',
         ]);
+
+        // normalize DOB naming
+        if (empty($data['date_of_birth']) && !empty($data['birthdate'])) {
+            $data['date_of_birth'] = $data['birthdate'];
+        }
+        unset($data['birthdate']);
 
         $faculty = Faculty::create($data);
         return response()->json($faculty,201);
@@ -49,18 +74,39 @@ class FacultyController extends Controller
 
     public function show(Faculty $faculty)
     {
-        return response()->json($faculty->load('department'));
+        return response()->json($faculty->load(['department','major']));
     }
 
     public function update(Request $request, Faculty $faculty)
     {
         $data = $request->validate([
-            'first_name'=>'required|string',
-            'last_name'=>'required|string',
-            'email'=>'required|email|unique:faculties,email,'.$faculty->id,
-            'phone'=>'nullable|string',
-            'department_id'=>'nullable|exists:departments,id'
+            // required
+            'first_name' => 'required|string',
+            'last_name'  => 'required|string',
+            // Allow duplicate emails per request
+            'email'      => 'required|email',
+            // optional personal
+            'middle_name'   => 'nullable|string',
+            'gender'        => 'nullable|string',
+            'date_of_birth' => 'nullable|date',
+            'birthdate'     => 'nullable|date',
+            // contact
+            'phone'        => 'nullable|string',
+            'home_address' => 'nullable|string',
+            // org
+            'department_id'  => 'nullable|exists:departments,id',
+            'major_id'       => 'nullable|integer',
+            'faculty_number' => 'nullable|string',
+            'position'       => 'nullable|string',
+            // employment
+            'hired_date' => 'nullable|date',
+            'status'     => 'nullable|string',
         ]);
+
+        if (empty($data['date_of_birth']) && !empty($data['birthdate'])) {
+            $data['date_of_birth'] = $data['birthdate'];
+        }
+        unset($data['birthdate']);
 
         $faculty->update($data);
         return response()->json($faculty);

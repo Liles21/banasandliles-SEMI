@@ -1,38 +1,71 @@
 // Faculty list & form specific styles
 
 .faculty-page {
+	/* Ensure filter controls keep a consistent visual size */
+	.filter-select { position: relative; display: inline-block; width: 220px; }
+	.filter-select .form-select { height: 52px; border-radius: 10px; padding-left: 44px; padding-right: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 	.faculty-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:$spacer-3; }
 
 	.card {
 		background: #fff;
-		border-radius: 10px;
-		box-shadow: 0 6px 18px rgba(20,20,36,0.06);
+		border-radius: 12px;
+		box-shadow: 0 10px 30px rgba(20,20,36,0.06);
 		padding: 1rem;
 		margin-bottom: $spacer-4;
 	}
 
-	.faculty-table {
-		width: 100%;
-		border-collapse: collapse;
+	/* Card-based list (replaces table) */
+	.faculty-list { margin-top: 0; }
 
-		thead th {
-			background: #fafafa;
-			font-weight: 600;
-			padding: .9rem;
-			text-align: left;
-		}
+	.faculty-card {
+		background: #fff;
+		border-radius: 12px;
+		padding: 18px; // match student card padding
+		box-shadow: 0 14px 40px rgba(16,24,40,0.06); // match student card shadow
+		position: relative;
+		margin-bottom: $spacer-4;
+	}
 
-		tbody td {
-			padding: .75rem;
-			border-top: 1px solid #eef0f2;
-		}
+	// remove vertical violet accent line on the left of cards
+	.left-accent { position: relative; }
+	.left-accent:before { content: none; display: none; }
 
-		.actions {
-			display: flex;
-			gap: .5rem;
+	.faculty-avatar { width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:#6b21a8; background:linear-gradient(180deg,#fff,#f3e8ff); border:4px solid rgba(139,92,246,0.15); }
+	.faculty-avatar-img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:4px solid rgba(139,92,246,0.15); }
 
-			.btn { padding: .4rem .6rem; font-size: .85rem; }
-		}
+	.badge { display:inline-block; padding:.35rem .6rem; border-radius:999px; margin-right:.5rem; font-size:.85rem; }
+	/* Blue: Faculty ID */
+	.badge-id { background:#eef2ff; color:#1e40af; border:1px solid rgba(59,130,246,0.12); }
+	/* Violet: Department */
+	.badge-dept { background:#faf5ff; color:#6b21a8; border:1px solid rgba(139,92,246,0.15); }
+	/* Green: Teaching Course */
+	.badge-major { background:#ecfdf5; color:#065f46; border:1px solid rgba(6,95,70,0.08); }
+	/* Gold: Position */
+	.badge-position { background:#fff7ed; color:#b45309; border:1px solid rgba(245,158,11,0.08); }
+	/* Keep gender as a neutral pill */
+	.badge-gender { background:#f0fbff; color:#0369a1; border:1px solid rgba(3,105,161,0.12); }
+
+	// Info box background and borders to match reference
+	.details-row { border-radius:12px; background:#f8fafc; border:1px solid rgba(0,0,0,0.06); }
+	.details-row .col { padding:18px 8px; }
+	.details-row .col:not(:last-child) { border-right:1px solid rgba(0,0,0,0.06); }
+
+	.btn-edit { background:#fff; border:1px solid rgba(139,92,246,0.22); color:#7c3aed; border-radius:8px; padding:8px 12px; }
+	.btn-archive { background:#fff; border:1px solid rgba(252,165,165,0.6); color:#ef4444; border-radius:8px; padding:8px 12px; }
+
+	// small icons inside buttons (edit/trash) using inline SVGs
+	.btn-ico { display:inline-block; width:16px; height:16px; margin-right:6px; vertical-align:middle; background-repeat:no-repeat; background-position:center; background-size:contain; }
+	.btn-ico.edit { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'%3E%3C/path%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z'%3E%3C/path%3E%3C/svg%3E"); }
+	.btn-ico.trash { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'%3E%3C/polyline%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'%3E%3C/path%3E%3Cline x1='10' y1='11' x2='10' y2='17'%3E%3C/line%3E%3Cline x1='14' y1='11' x2='14' y2='17'%3E%3C/line%3E%3C/svg%3E"); }
+
+	// action group wrapper to match screenshot box around buttons
+	.action-group {
+		background: #fff;
+		border: 1px solid rgba(0,0,0,0.08);
+		border-radius: 12px;
+		padding: 6px 10px;
+		box-shadow: 0 4px 14px rgba(0,0,0,0.04);
 	}
 
 	.faculty-form .row { gap: $spacer-2; }

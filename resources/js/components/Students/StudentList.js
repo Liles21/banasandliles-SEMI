@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
+import StudentForm from "./StudentForm";
 import { confirmDelete, successAlert, errorAlert } from "../utils/alerts";
 
 const StudentList = () => {
@@ -10,10 +11,14 @@ const StudentList = () => {
   const [lastPage, setLastPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
-  const [majors, setMajors] = useState([]);
+  const [courses, setCourses] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [selectedMajor, setSelectedMajor] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState('');
+  const [years, setYears] = useState([]);
+  const [selectedYear, setSelectedYear] = useState('');
+  const [showForm, setShowForm] = useState(false);
+  const [editId, setEditId] = useState(null);
 
   const loadData = async (p = 1, q = "") => {
     setLoading(true);
@@ -22,8 +27,9 @@ const StudentList = () => {
       const params = new URLSearchParams();
       params.set('page', p);
       if (q) params.set('search', q);
-      if (selectedMajor) params.set('major_id', selectedMajor);
+  if (selectedMajor) params.set('major_id', selectedMajor);
       if (selectedDepartment) params.set('department_id', selectedDepartment);
+  if (selectedYear) params.set('academic_year_id', selectedYear);
 
       const base = showArchived ? '/students/archived' : '/students';
       const res = await axios.get(base + '?' + params.toString());
@@ -42,9 +48,11 @@ const StudentList = () => {
 
   useEffect(() => {
     loadData();
-    // fetch majors and departments for filters
-    axios.get('/majors').then(r => setMajors(r.data)).catch(()=>{});
+    // fetch departments and years
     axios.get('/departments').then(r => setDepartments(r.data)).catch(()=>{});
+    axios.get('/academic-years').then(r => setYears(r.data)).catch(()=>{});
+    // initial courses list (all)
+    axios.get('/courses').then(r => setCourses(r.data)).catch(()=>{});
   }, []);
 
   // reload when archived toggle changes
@@ -55,8 +63,14 @@ const StudentList = () => {
   useEffect(() => {
     // reload when filters change
     loadData(1, query);
+    // update courses dropdown to show only courses in selected department
+    const params = new URLSearchParams();
+    if (selectedDepartment) params.set('department_id', selectedDepartment);
+    axios.get('/courses' + (params.toString() ? ('?' + params.toString()) : ''))
+      .then(r => setCourses(r.data))
+      .catch(()=>{});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedMajor, selectedDepartment]);
+  }, [selectedMajor, selectedDepartment, selectedYear]);
 
   const handleDelete = async (id) => {
     // Archive action (soft delete)
@@ -116,96 +130,163 @@ const StudentList = () => {
     loadData(p, query);
   };
 
+  const openAdd = () => {
+    setEditId(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (id) => {
+    setEditId(id);
+    setShowForm(true);
+  };
+
+  const handleCloseForm = (didChange = false) => {
+    setShowForm(false);
+    setEditId(null);
+    if (didChange) {
+      // refresh current page
+      loadData(page, query);
+    }
+  };
+
   return (
-    <div>
-      <div className="d-flex justify-content-between align-items-center">
-        <h2>Student Management</h2>
-      </div>
-
-      <div className="d-flex justify-content-between align-items-center my-3">
-        <form className="row g-2" onSubmit={handleSearch}>
-        <div className="col-auto">
-          <input
-            className="form-control"
-            placeholder="Search students..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-        <div className="col-auto">
-          <select className="form-select" value={selectedMajor} onChange={e => setSelectedMajor(e.target.value)}>
-            <option value="">All Majors</option>
-            {majors.map(m => (<option key={m.id} value={m.id}>{m.name}</option>))}
-          </select>
-        </div>
-        <div className="col-auto">
-          <select className="form-select" value={selectedDepartment} onChange={e => setSelectedDepartment(e.target.value)}>
-            <option value="">All Departments</option>
-            {departments.map(d => (<option key={d.id} value={d.id}>{d.name}</option>))}
-          </select>
-        </div>
-        <div className="col-auto">
-          <button className="btn btn-outline-secondary" type="submit" disabled={loading}>Search</button>
-        </div>
-        </form>
-
+    <>
+  <div>
+      <div className="d-flex justify-content-between align-items-start mb-3">
         <div>
-          <button className={`btn ${showArchived ? 'btn-secondary' : 'btn-outline-secondary'} me-2`} onClick={() => { setShowArchived(!showArchived); }}>
+          <h2 className="mb-0 d-flex align-items-center"><span className="me-2" aria-hidden>🎓</span>Student Management</h2>
+          <div className="text-muted">Manage student records and information</div>
+        </div>
+        <div className="d-flex align-items-center gap-2">
+          <button
+            className={`btn ${showArchived ? 'btn-secondary' : 'btn-outline-secondary'} me-2`}
+            onClick={() => setShowArchived(!showArchived)}
+          >
             {showArchived ? 'Show Active' : 'Show Archived'}
           </button>
           {!showArchived && (
-            <Link to="/students/add" className="btn btn-primary">Add Student</Link>
+            <button className="btn btn-add-student" onClick={openAdd}>+ Add Student</button>
           )}
         </div>
       </div>
 
-      <div className="table-responsive bg-white shadow-sm rounded">
-        <table className="table table-striped mb-0">
-          <thead>
-            <tr>
-              <th>Student No</th>
-              <th>Name</th>
-              <th>Major</th>
-              <th>Department</th>
-              <th>Academic Year</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan={6} className="text-center py-4">Loading...</td>
-              </tr>
-            ) : students.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="text-center py-4">No students found.</td>
-              </tr>
-            ) : (
-              students.map((s) => (
-                <tr key={s.id}>
-                  <td>{s.student_number}</td>
-                  <td>{s.first_name} {s.last_name}</td>
-                  <td>{s.major?.name}</td>
-                  <td>{s.department?.name}</td>
-                  <td>{s.academic_year?.name}</td>
-                  <td>
-                    { !showArchived ? (
+      <div className="card p-3 mb-4 search-panel">
+        <div className="d-flex align-items-center">
+          <div className="flex-grow-1 search-input-wrapper">
+            <span className="search-icon" aria-hidden></span>
+            <input
+              className="form-control search-input"
+              placeholder="Search by name or email..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); loadData(1, query); } }}
+            />
+          </div>
+          <div className="ms-3 d-flex align-items-center">
+            <div className="filter-select me-2">
+              <span className="fs-icon" aria-hidden></span>
+              <select className="form-select" value={selectedMajor} onChange={e => setSelectedMajor(e.target.value)}>
+                <option value="">All Courses</option>
+                {courses.map(c => (<option key={c.id} value={c.id}>{c.title || c.name}</option>))}
+              </select>
+              <span className="fs-caret" aria-hidden></span>
+            </div>
+            <div className="filter-select">
+              <span className="fs-icon" aria-hidden></span>
+              <select className="form-select" value={selectedDepartment} onChange={e => setSelectedDepartment(e.target.value)}>
+                <option value="">All Departments</option>
+                {departments.map(d => (<option key={d.id} value={d.id}>{d.name}</option>))}
+              </select>
+              <span className="fs-caret" aria-hidden></span>
+            </div>
+            <div className="filter-select ms-2">
+              <span className="fs-icon" aria-hidden></span>
+              <select className="form-select" value={selectedYear} onChange={e => setSelectedYear(e.target.value)}>
+                <option value="">All School Years</option>
+                {years.map(y => (<option key={y.id} value={y.id}>{y.name}</option>))}
+              </select>
+              <span className="fs-caret" aria-hidden></span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-2 text-primary small">{students.length} students found</div>
+      </div>
+
+      <div className="student-list">
+        {loading ? (
+          <div className="text-center py-4">Loading...</div>
+        ) : students.length === 0 ? (
+          <div className="text-center py-4">No students found.</div>
+        ) : (
+          students.map((s) => (
+            <div key={s.id} className="student-card left-accent mb-4">
+              {/* Removed duplicate top badge row to avoid repeated chips */}
+
+              <div className="flex-grow-1">
+                <div className="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h5 className="mb-0">{s.first_name} {s.last_name}</h5>
+                    <div className="text-muted">• {s.email}</div>
+                    <div className="mt-2">
+                      {/* Blue: Student ID */}
+                      {s.student_number && <span className="badge badge-major">{s.student_number}</span>}
+                      {/* Violet: Department */}
+                      {s.department && <span className="badge badge-year">{s.department.name}</span>}
+                      {/* Green: Enrolled Course */}
+                      {s.major && <span className="badge badge-gender">{s.major.title || s.major.name}</span>}
+                      {/* Gold: School Year */}
+                      {s.academic_year && <span className="badge badge-dept">{s.academic_year.name}</span>}
+                    </div>
+                  </div>
+
+                  <div className="text-end">
+                    {!showArchived ? (
                       <>
-                        <Link to={`/students/edit/${s.id}`} className="btn btn-sm btn-warning me-2">Edit</Link>
-                        <button className="btn btn-sm btn-danger" onClick={() => handleDelete(s.id)}>Archive</button>
+                        <button className="btn btn-edit btn-sm me-2" onClick={() => openEdit(s.id)}>✎ Edit</button>
+                        <button className="btn btn-archive btn-sm" onClick={() => handleDelete(s.id)}>🗑 Archive</button>
                       </>
                     ) : (
                       <>
                         <button className="btn btn-sm btn-success me-2" onClick={() => handleRestore(s.id)}>Restore</button>
-                        <button className="btn btn-sm btn-danger" onClick={() => handleForceDelete(s.id)}>Delete Permanently</button>
+                        <button className="btn btn-sm btn-danger" onClick={() => handleForceDelete(s.id)}>Delete</button>
                       </>
-                    ) }
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Full-width details row under header (inside card for full width) */}
+              <div className="mt-3 card p-3 details-row">
+                <div className="row text-center">
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">GENDER</small>
+                    <div className="fw-bold">{s.gender || '-'}</div>
+                  </div>
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">DATE OF BIRTH</small>
+                    <div className="fw-bold">{s.birthdate || s.date_of_birth || '-'}</div>
+                  </div>
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">PHONE NUMBER</small>
+                    <div className="fw-bold">{s.phone || '-'}</div>
+                  </div>
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">HOME ADDRESS</small>
+                    <div className="fw-bold">{s.home_address || '-'}</div>
+                  </div>
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">ENROLLED DATE</small>
+                    <div className="fw-bold">{s.enrolled_date || '-'}</div>
+                  </div>
+                  <div className="col-6 col-md-4 col-lg-2">
+                    <small className="text-muted">STATUS</small>
+                    <div className="status-pill">{s.status || 'active'}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
       </div>
 
       <nav className="mt-3" aria-label="Page navigation">
@@ -224,6 +305,10 @@ const StudentList = () => {
         </ul>
       </nav>
     </div>
+    {showForm && (
+      <StudentForm studentId={editId} onClose={handleCloseForm} />
+    )}
+    </>
   );
 };
 

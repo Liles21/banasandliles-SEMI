@@ -1,0 +1,22 @@
+// Generic components: buttons, tables, forms, alerts
+
+.btn-primary-custom {
+  background: $primary;
+  border-color: darken($primary, 7%);
+  color: #fff;
+}
+
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.form-control-custom {
+  border-radius: .35rem;
+  padding: .5rem .75rem;
+}
+
+.alert-custom {
+  padding: .75rem 1rem;
+  border-radius: .35rem;
+}
